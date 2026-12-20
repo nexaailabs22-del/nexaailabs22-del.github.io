@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nexa AI Labs | Bots de WhatsApp con inteligencia artificial</title>
   <meta name="description" content="Tu negocio atiende y vende por WhatsApp las 24 horas. Creamos bots de WhatsApp con inteligencia artificial, hechos a medida, que atienden como una persona.">
-  <meta name="theme-color" content="#050a18">
+  <meta name="theme-color" content="#06112b">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://nexaailabs.com.ar/">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -51,20 +51,22 @@
 
   <style>
     :root{
-      --bg:#050a18;
+      --bg:#06112b;
       --text:#f3f7ff;
-      --muted:rgba(226,236,255,.76);
-      --soft:rgba(226,236,255,.62);
+      --muted:rgba(232,240,255,.94);
+      --soft:rgba(232,240,255,.84);
       --cyan:#67e8f9;
       --teal:#2dd4bf;
       --brand:linear-gradient(120deg,#a5f3fc 0%,#67e8f9 30%,#22d3ee 60%,#2dd4bf 100%);
       --btn:linear-gradient(135deg,#67e8f9 0%,#22d3ee 45%,#2dd4bf 100%);
       --wa:#25d366;
       --hair:rgba(255,255,255,.1);
-      --fill:linear-gradient(150deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.045) 55%,rgba(255,255,255,.07) 100%);
-      --blur:saturate(160%) blur(12px);
-      --shadow:0 1px 1px rgba(0,0,0,.18),0 30px 60px -30px rgba(0,0,0,.6);
-      --r-xl:34px;--r-lg:28px;--r-md:22px;--r-sm:16px;
+      /* vidrio: blanco al 10-15 %, borde blanco al 25 %, desenfoque 20px */
+      --fill:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.10) 100%);
+      --glass-brd:rgba(255,255,255,.25);
+      --blur:blur(20px) saturate(160%);
+      --shadow:0 10px 30px -12px rgba(2,8,30,.5),0 2px 6px rgba(2,8,30,.18);
+      --r-xl:24px;--r-lg:24px;--r-md:20px;--r-sm:16px;
       --max:1160px;
       --ease:cubic-bezier(.22,1,.36,1);
       --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,sans-serif;
@@ -88,15 +90,14 @@
     /* se apaga (cv-off) al usar un link interno, para que el salto caiga en el lugar exacto */
     html:not(.cv-off) main > section:not(.hero),html:not(.cv-off) footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
-    /* ---------- Fondo: degradés suaves que se mueven despacio ---------- */
+    /* ---------- Fondo: degradé azul oscuro a azul medio con puntos de luz suaves ---------- */
     .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
-        radial-gradient(140% 90% at 50% -20%,#0c1b3d 0%,#060d22 45%,#03060f 100%)}
-    .aurora i{position:absolute;display:block;width:75vmax;height:75vmax;border-radius:50%;
-      background:radial-gradient(closest-side,var(--c) 0%,transparent 72%);opacity:.9}
-    .aurora .b1{--c:rgba(34,211,238,.42);top:-34vmax;left:-26vmax;animation:d1 34s ease-in-out infinite alternate}
-    .aurora .b2{--c:rgba(99,102,241,.40);top:-8vmax;right:-38vmax;animation:d2 42s ease-in-out infinite alternate}
-    .aurora .b3{--c:rgba(45,212,191,.3);bottom:-42vmax;left:-8vmax;background:radial-gradient(closest-side,var(--c) 0%,transparent 72%),radial-gradient(closest-side at 85% 30%,rgba(168,85,247,.18),transparent 60%);animation:d3 38s ease-in-out infinite alternate}
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"),
+        radial-gradient(34vmax 34vmax at 12% 10%,rgba(103,232,249,.22),transparent 70%),
+        radial-gradient(38vmax 38vmax at 90% 28%,rgba(129,140,248,.24),transparent 70%),
+        radial-gradient(36vmax 36vmax at 22% 88%,rgba(56,189,248,.12),transparent 70%),
+        radial-gradient(26vmax 26vmax at 82% 92%,rgba(191,219,254,.08),transparent 70%),
+        linear-gradient(180deg,#06112b 0%,#0a1f4f 55%,#102b62 100%)}
     /* resplandores fijos por sección: dan color detrás del vidrio al bajar */
     #nosotros::before,#rubros::before,#demos::before,#preguntas::before,#beneficios::before{
       content:"";position:absolute;z-index:-1;pointer-events:none;width:min(900px,140vw);top:0;bottom:0}
@@ -105,26 +106,21 @@
     #rubros::before{right:-40%;background:radial-gradient(closest-side,rgba(45,212,191,.16),transparent)}
     #demos::before{left:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(37,211,102,.13),rgba(34,211,238,.08) 50%,transparent)}
     #preguntas::before{left:-40%;background:radial-gradient(closest-side,rgba(168,85,247,.14),transparent)}
-    @keyframes d1{to{transform:translate3d(18vw,16vh,0) scale(1.15)}}
-    @keyframes d2{to{transform:translate3d(-22vw,22vh,0) scale(.9)}}
-    @keyframes d3{to{transform:translate3d(24vw,-18vh,0) scale(1.1)}}
 
     /* ---------- Vidrio ---------- */
-    .glass{
+    .glass,.glass-btn{
       position:relative;isolation:isolate;
       background:var(--fill);
-      border:1px solid rgba(255,255,255,.08);
+      border:1px solid var(--glass-brd);
       border-radius:var(--r-md);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.03),var(--shadow);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.3),var(--shadow);
+      -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
     }
-    /* borde con brillo: más luz arriba a la izquierda y abajo a la derecha */
-    .glass::before{
-      content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
-      background:linear-gradient(140deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.1) 22%,rgba(255,255,255,0) 50%,rgba(255,255,255,.06) 78%,rgba(255,255,255,.28) 100%);
-      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-      mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    /* brillo sutil en el borde superior, como un reflejo de luz */
+    .glass::before,.glass-btn::before{
+      content:"";position:absolute;top:-1px;left:12%;right:12%;height:1px;pointer-events:none;z-index:1;
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 50%,rgba(255,255,255,0));
     }
-    /* desenfoque real solo donde hay algo detrás que se mueve */
     .blur{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
     /* luz que sigue al mouse (solo compu) */
     .shine::after{
@@ -156,12 +152,12 @@
     .btn-primary{background:var(--btn);color:#03141c;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,80,90,.18),0 12px 34px -10px rgba(34,211,238,.6)}
     .btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px -10px rgba(34,211,238,.75)}
-    .btn-ghost{color:var(--text);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-    .btn-ghost:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+    .btn-ghost{color:var(--text)}
+    .btn-ghost:hover{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.14));transform:translateY(-2px)}
     .btn-wa{background:linear-gradient(180deg,#34e07a,#22c55e);color:#04220f;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 30px -12px rgba(37,211,102,.7)}
     .btn-wa:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .btn.glass-btn{border:1px solid var(--glass-brd)}
     .btn-sm{padding:10px 17px;min-height:42px;font-size:.92rem}
     .btn-sm svg{width:18px;height:18px}
 
@@ -170,10 +166,11 @@
     .nav{
       max-width:var(--max);margin:0 auto;height:60px;padding:0 8px 0 10px;
       display:flex;align-items:center;justify-content:space-between;gap:12px;
-      border-radius:999px;background:rgba(14,22,44,.5);
+      border-radius:22px;
       transition:background .4s ease,box-shadow .4s ease;
     }
-    .scrolled .nav{background:rgba(10,17,36,.7)}
+    /* al bajar, un velo azul detrás del blanco para que el menú se lea sobre cualquier contenido */
+    .scrolled .nav{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.10)),rgba(8,22,56,.45)}
     .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;letter-spacing:-.02em;white-space:nowrap}
     .logo-slot{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;
       background:#0b1530;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 4px 14px -4px rgba(34,211,238,.5)}
@@ -332,35 +329,52 @@
     .step h3{font-size:1.18rem;margin-bottom:6px}
     .step p{color:var(--muted);font-size:.98rem}
 
-    /* ---------- Demos ---------- */
-    .demo-box{margin-top:40px;border-radius:var(--r-xl);padding:14px}
-    @media(min-width:640px){.demo-box{padding:22px;margin-top:56px}}
-    .demo-box > *{position:relative;z-index:2}
-    .demo-list{display:grid;gap:10px}
-    @media(min-width:760px) and (max-width:999px){.demo-list{grid-template-columns:repeat(2,1fr)}.demo-item:last-child:nth-child(odd){grid-column:1/-1}}
-    @media(min-width:1000px){.demo-list{grid-template-columns:repeat(6,1fr);gap:12px}.demo-item{grid-column:span 2}.demo-item:nth-child(n+4){grid-column:span 3}}
-    .demo-item,.store-link{
-      position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:20px;
-      background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-      transition:background .3s ease,transform .45s var(--ease),border-color .3s ease;
+    /* ---------- Probalo en tu rubro ---------- */
+    .demo-grid{display:grid;gap:16px;margin-top:40px}
+    @media(min-width:640px){.demo-grid{grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}}
+    .demo-card{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-lg)}
+    .demo-card .foto{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0d2152}
+    .demo-card .foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+    @media(hover:hover){.demo-card:hover .foto img{transform:scale(1.04)}}
+    .demo-card .tag{position:absolute;left:12px;top:12px;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:600;
+      background:rgba(6,17,43,.62);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+    .demo-card .cuerpo{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:18px 18px 20px;flex:1}
+    .demo-card h3{font-size:1.18rem}
+    .demo-card .acciones{display:grid;gap:10px;margin-top:auto}
+    .demo-card .btn{width:100%;min-height:48px;padding:12px 16px;font-size:.95rem;text-align:center;text-wrap:balance}
+    .demo-card .btn svg{width:19px;height:19px}
+    @media(min-width:1100px){
+      .demo-card{flex-direction:row}
+      .demo-card .foto{aspect-ratio:auto;width:40%;flex-shrink:0}
+      .demo-card .cuerpo{padding:22px}
     }
-    .demo-item:hover,.store-link:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
-    .demo-item:active,.store-link:active{transform:scale(.98)}
-    .demo-item .icon,.store-link .icon{margin:0;width:48px;height:48px}
-    .demo-item b,.store-link b{display:block;letter-spacing:-.01em}
-    .demo-item small,.store-link small{color:var(--muted);font-size:.88rem;display:block;line-height:1.4}
-    .go{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
-      background:rgba(255,255,255,.08);color:var(--muted);transition:background .3s ease,color .3s ease,transform .45s var(--ease)}
-    .go svg{width:17px;height:17px}
-    .demo-item:hover .go{background:var(--wa);color:#04220f;transform:translateX(2px)}
-    .store-link{margin-top:10px;border-style:dashed;border-color:rgba(103,232,249,.35)}
-    .store-link:hover .go{background:var(--cyan);color:#03141c}
+
+    /* ---------- Evaluación gratis ---------- */
+    .eval{display:grid;gap:30px;padding:30px 22px;border-radius:var(--r-xl)}
+    .eval > *{position:relative;z-index:2}
+    @media(min-width:960px){.eval{grid-template-columns:1.05fr .95fr;gap:52px;padding:56px 52px;align-items:center}}
+    .eval .lead{margin-bottom:0}
+    .eval .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px}
+    .prueba{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;
+      color:#d9fbe6;background:rgba(37,211,102,.14);border:1px solid rgba(74,222,128,.4)}
+    .prueba svg{width:17px;height:17px;color:#4ade80}
+    .pasos-eval{list-style:none;display:grid;gap:12px}
+    .pasos-eval li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;
+      background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+    .pasos-eval .n{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:700;
+      background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14)}
+    .pasos-eval .n span{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .pasos-eval b{display:block;letter-spacing:-.01em;margin-bottom:2px}
+    .pasos-eval p{color:var(--muted);font-size:.96rem}
+
+    /* Dato que falta completar: bien visible para que no se publique por error */
+    .completar{background:rgba(250,204,21,.2);color:#fde68a;border:1px dashed #facc15;border-radius:6px;padding:1px 6px;font-weight:600}
 
     /* ---------- Preguntas ---------- */
     .faq{max-width:780px;margin:40px auto 0;display:grid;gap:10px}
     details{border-radius:var(--r-md);transition:background .3s ease}
-    details[open]{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.06))}
+    details[open]{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.12))}
     summary{position:relative;z-index:2;list-style:none;cursor:pointer;padding:19px 20px;font-weight:600;letter-spacing:-.01em;
       display:flex;justify-content:space-between;align-items:center;gap:16px;-webkit-tap-highlight-color:transparent}
     summary::-webkit-details-marker{display:none}
@@ -385,9 +399,8 @@
     .foot{display:grid;gap:24px;align-items:center;padding-top:36px;border-top:1px solid var(--hair)}
     @media(min-width:760px){.foot{grid-template-columns:1fr auto auto}}
     .socials{display:flex;gap:10px}
-    .socials a{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:var(--text);
-      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:background .3s ease,transform .4s var(--ease)}
-    .socials a:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+    .socials a{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:var(--text);transition:background .3s ease,transform .4s var(--ease)}
+    .socials a:hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.15));transform:translateY(-2px)}
     .socials svg{width:22px;height:22px}
     .copy{margin-top:26px;font-size:.84rem;color:var(--soft)}
     .copy a{text-decoration:underline;text-underline-offset:3px}
@@ -412,17 +425,17 @@
     .js .reveal.in{opacity:1;transform:none}
 
     /* ---------- Versión liviana (sin desenfoque ni fondo animado; mismo diseño) ---------- */
-    .lite .blur,.lite .btn-ghost,.lite .card.glass,.lite .point-list,.lite .demo-box,.lite .final{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-    .lite .aurora i,.lite .phone{animation:none}
-    .lite .nav{background:rgba(12,20,42,.9)}
-    .lite .notif{background:linear-gradient(150deg,#26324d,#1a2540)}
+    .lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    .lite .phone{animation:none}
+    .lite .nav{background:rgba(14,34,82,.94)}
+    .lite .notif{background:linear-gradient(150deg,#2d4a8a,#203a72)}
     .lite .screen{background:linear-gradient(180deg,#0a1226,#070d1d)}
     .lite .phone{background:linear-gradient(155deg,#3a4660 0%,#1b2438 40%,#172033 65%,#2e3a52 100%)}
-    .lite .glass{background:linear-gradient(150deg,rgba(40,52,82,.72),rgba(22,32,58,.72))}
+    .lite .glass,.lite .glass-btn{background:linear-gradient(180deg,rgba(72,104,170,.6),rgba(50,80,145,.6))}
 
     @media (prefers-contrast:more){
       :root{--muted:rgba(240,246,255,.92);--soft:rgba(240,246,255,.8)}
-      .glass{background:linear-gradient(150deg,rgba(30,40,68,.95),rgba(18,26,48,.95))}
+      .glass,.glass-btn{background:rgba(10,28,70,.95)}
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -434,7 +447,7 @@
 </head>
 <body>
 
-  <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="aurora" aria-hidden="true"></div>
 
   <!-- Íconos reutilizables -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -475,6 +488,7 @@
         <a href="#rubros">Rubros</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#demos">Demos</a>
+        <a href="#evaluacion">Evaluación</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
       <a class="btn btn-primary btn-sm" data-wa="Hola, vengo de la página de Nexa AI Labs y quiero ver una demo" href="#">Quiero mi bot</a>
@@ -496,7 +510,7 @@
             <a class="btn btn-primary" data-wa="Hola, vengo de la página de Nexa AI Labs y quiero mi bot" href="#">
               <svg><use href="#i-wa"/></svg> Quiero mi bot
             </a>
-            <a class="btn btn-ghost" href="#demos">Ver demos</a>
+            <a class="btn btn-ghost glass-btn" href="#demos">Ver demos</a>
           </div>
           <div class="trust reveal" style="--d:.24s">
             <span><svg><use href="#i-check"/></svg> Hecho a medida</span>
@@ -693,52 +707,146 @@
       </div>
     </section>
 
-    <!-- 6. Demos -->
+    <!-- 6. Demos por rubro -->
     <section id="demos">
       <div class="wrap">
         <div class="center reveal">
           <span class="eyebrow">Demos</span>
-          <h2>Pruébalo ahora en WhatsApp</h2>
-          <p class="lead">Toca una demo y se abrirá un chat con el mensaje ya escrito. Solo tienes que enviarlo.</p>
+          <h2>Probalo en tu rubro</h2>
+          <p class="lead">Elegí el negocio de ejemplo más parecido al tuyo. Probá cómo atiende por WhatsApp o mirá su web de demo.</p>
         </div>
-        <div class="demo-box glass reveal">
-          <div class="demo-list">
-            <a class="demo-item" data-wa="DEMO tienda" href="#">
-              <div class="icon t-green"><svg><use href="#i-store"/></svg></div>
-              <div><b>Demo Tienda</b><small>Catálogo y stock</small></div>
-              <span class="go"><svg><use href="#i-arrow"/></svg></span>
-            </a>
-            <a class="demo-item" data-wa="DEMO pizzeria" href="#">
-              <div class="icon t-green"><svg><use href="#i-food"/></svg></div>
-              <div><b>Demo Pizzería</b><small>Pedidos de comida</small></div>
-              <span class="go"><svg><use href="#i-arrow"/></svg></span>
-            </a>
-            <a class="demo-item" data-wa="DEMO turnos" href="#">
-              <div class="icon t-green"><svg><use href="#i-cal"/></svg></div>
-              <div><b>Demo Turnos</b><small>Reservas y agenda</small></div>
-              <span class="go"><svg><use href="#i-arrow"/></svg></span>
-            </a>
-            <a class="demo-item" data-wa="DEMO profesionales" href="#">
-              <div class="icon t-green"><svg><use href="#i-brief"/></svg></div>
-              <div><b>Demo Profesionales</b><small>Citas y consultas</small></div>
-              <span class="go"><svg><use href="#i-arrow"/></svg></span>
-            </a>
-            <a class="demo-item" data-wa="DEMO electro" href="#">
-              <div class="icon t-green"><svg><use href="#i-fridge"/></svg></div>
-              <div><b>Demo ElectroHogar</b><small>Cuotas, cobrador y envíos</small></div>
-              <span class="go"><svg><use href="#i-arrow"/></svg></span>
-            </a>
-          </div>
-          <a class="store-link" href="https://nexa-agus.fly.dev/demo/tienda" target="_blank" rel="noopener">
-            <div class="icon t-cyan"><svg><use href="#i-cart"/></svg></div>
-            <div><b>Ver la tienda de ejemplo</b><small>Así se ve el catálogo online que acompaña al bot</small></div>
-            <span class="go"><svg><use href="#i-ext"/></svg></span>
-          </a>
+        <div class="demo-grid stagger">
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/barberia.avif" type="image/avif"><source srcset="img/demos/barberia.webp" type="image/webp"><img src="img/demos/barberia.jpg" width="600" height="600" alt="Barbero recortando la barba de un cliente" loading="lazy" decoding="async"></picture>
+              <span class="tag">Barbería</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Barbería Norte</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO barberia" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/web?rubro=barberia" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/gimnasio.avif" type="image/avif"><source srcset="img/demos/gimnasio.webp" type="image/webp"><img src="img/demos/gimnasio.jpg" width="600" height="600" alt="Dos personas entrenando con pesas en un gimnasio" loading="lazy" decoding="async"></picture>
+              <span class="tag">Gimnasio</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Gimnasio Titán</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO gimnasio" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/web?rubro=gimnasio" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/consultorio.avif" type="image/avif"><source srcset="img/demos/consultorio.webp" type="image/webp"><img src="img/demos/consultorio.jpg" width="600" height="600" alt="Médica atendiendo en su consultorio" loading="lazy" decoding="async"></picture>
+              <span class="tag">Consultorio</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Consultorio Alma</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO consultorio" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/web?rubro=consultorio" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/veterinaria.avif" type="image/avif"><source srcset="img/demos/veterinaria.webp" type="image/webp"><img src="img/demos/veterinaria.jpg" width="600" height="600" alt="Veterinario revisando a un perro" loading="lazy" decoding="async"></picture>
+              <span class="tag">Veterinaria</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Veterinaria Patitas</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO veterinaria" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/web?rubro=veterinaria" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/estudio.avif" type="image/avif"><source srcset="img/demos/estudio.webp" type="image/webp"><img src="img/demos/estudio.jpg" width="600" height="600" alt="Profesional reunido con clientes en su estudio" loading="lazy" decoding="async"></picture>
+              <span class="tag">Estudio</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Estudio Rivas</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO profesionales" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/web?rubro=profesionales" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/pizzeria.avif" type="image/avif"><source srcset="img/demos/pizzeria.webp" type="image/webp"><img src="img/demos/pizzeria.jpg" width="600" height="600" alt="Pizza recién salida del horno" loading="lazy" decoding="async"></picture>
+              <span class="tag">Pizzería</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Pizzería Horno Dorado</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO pizzeria" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/web?rubro=pizzeria" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/tienda.avif" type="image/avif"><source srcset="img/demos/tienda.webp" type="image/webp"><img src="img/demos/tienda.jpg" width="600" height="600" alt="Camisa colgada en una percha" loading="lazy" decoding="async"></picture>
+              <span class="tag">Tienda</span>
+            </div>
+            <div class="cuerpo">
+              <h3>Moda Urbana</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO tienda" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/tienda" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="demo-card glass reveal">
+            <div class="foto">
+              <picture><source srcset="img/demos/electro.avif" type="image/avif"><source srcset="img/demos/electro.webp" type="image/webp"><img src="img/demos/electro.jpg" width="600" height="600" alt="Heladera en una cocina" loading="lazy" decoding="async"></picture>
+              <span class="tag">Electrodomésticos</span>
+            </div>
+            <div class="cuerpo">
+              <h3>ElectroHogar</h3>
+              <div class="acciones">
+                <a class="btn btn-wa" data-wa="DEMO electro" href="#"><svg><use href="#i-wa"/></svg> Probá la demo gratis por WhatsApp</a>
+                <a class="btn btn-ghost glass-btn" href="https://nexa-agus.fly.dev/demo/electro" target="_blank" rel="noopener">Ver la web de demo <svg><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. Preguntas frecuentes -->
+    <!-- 7. Evaluación gratis (sin precios) -->
+    <section id="evaluacion">
+      <div class="wrap">
+        <div class="eval glass reveal">
+          <div>
+            <span class="eyebrow">Evaluación gratis</span>
+            <h2>Primero conocemos tu negocio</h2>
+            <p class="lead">No hay precios de lista. Primero evaluamos tu negocio y después te recomendamos el plan que corresponde a tu volumen de mensajes.</p>
+            <div class="acciones">
+              <a class="btn btn-wa" data-wa="Hola, quiero una evaluación gratis para mi negocio" href="#"><svg><use href="#i-wa"/></svg> Pedí tu evaluación gratis</a>
+              <span class="prueba"><svg><use href="#i-check"/></svg> 15 días de prueba gratis</span>
+            </div>
+          </div>
+          <ol class="pasos-eval">
+            <li><span class="n"><span>1</span></span><div><b>Evaluamos tu negocio</b><p>Vemos qué te consultan tus clientes y cuántos mensajes recibís.</p></div></li>
+            <li><span class="n"><span>2</span></span><div><b>Te recomendamos un plan</b><p>El que corresponde a tu volumen de mensajes.</p></div></li>
+            <li><span class="n"><span>3</span></span><div><b>Lo probás 15 días gratis</b><p>Lo usás en tu negocio antes de decidir.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Preguntas frecuentes -->
     <section id="preguntas">
       <div class="wrap">
         <div class="center reveal">
@@ -751,20 +859,36 @@
             <p>Es un asistente que responde automáticamente los mensajes de WhatsApp de tu negocio. A diferencia de los bots con menús de opciones, entiende lo que el cliente escribe con sus propias palabras y responde de forma natural, como lo haría una persona.</p>
           </details>
           <details class="glass reveal">
-            <summary>¿Sirve para mi rubro? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Muy probablemente sí. Tenemos soluciones listas para gastronomía, comercios y negocios con turnos, y adaptamos el bot a casi cualquier negocio que reciba consultas por WhatsApp. Escríbenos y lo vemos juntos.</p>
+            <summary>¿Puedo seguir contestando yo desde mi celular? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Con WhatsApp Business, el bot y tu equipo usan el mismo número: podés seguir contestando vos desde el celular o desde WhatsApp Web cuando quieras.</p>
           </details>
           <details class="glass reveal">
-            <summary>¿Cuánto tarda en estar listo? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Depende de cada negocio y de la cantidad de productos o servicios, pero en general tu bot queda funcionando en pocos días después de la videollamada.</p>
+            <summary>¿Atiende las 24 horas? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Responde las 24 horas, los 7 días de la semana, incluso feriados y fuera de horario.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>¿Sirve para mi rubro? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Muy probablemente sí. Tenemos soluciones listas para gastronomía, comercios y negocios con turnos, y adaptamos el bot a casi cualquier negocio que reciba consultas por WhatsApp. Escribinos y lo vemos juntos.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>¿Se adapta a mi negocio? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Lo armamos con tus productos o servicios, tus precios, tus horarios y tu forma de atender, para que responda como alguien de tu equipo.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>¿Cuánto tarda en estar funcionando? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Depende del negocio y de la cantidad de productos o servicios. En general queda funcionando en <mark class="completar">[COMPLETAR: cantidad de días]</mark> después de la videollamada.</p>
           </details>
           <details class="glass reveal">
             <summary>¿Puedo cambiar precios y productos? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Sí. Puedes actualizar precios, productos, stock y horarios cuando lo necesites, y el bot empieza a usar la información nueva enseguida.</p>
+            <p>Sí. Podés actualizar precios, productos, stock y horarios cuando lo necesites, y el bot empieza a usar la información nueva enseguida.</p>
           </details>
           <details class="glass reveal">
             <summary>¿Cuánto cuesta? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Los planes se explican en una videollamada y se adaptan a cada negocio, según lo que necesites. Escribinos y pedí tu demo gratis.</p>
+            <p>Depende de cada negocio. Primero hacemos una evaluación gratis y después te recomendamos el plan según tu volumen de mensajes. <a href="#evaluacion" style="text-decoration:underline;text-underline-offset:3px">Pedí tu evaluación gratis</a>.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>¿Qué pasa cuando terminan los 15 días gratis? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p><mark class="completar">[COMPLETAR: qué pasa al terminar la prueba: si hay que confirmar para seguir, cómo se paga y si se puede dar de baja sin costo]</mark></p>
           </details>
         </div>
       </div>
@@ -783,7 +907,7 @@
     </section>
   </main>
 
-  <!-- 8. Pie de página -->
+  <!-- 9. Pie de página -->
   <footer>
     <div class="wrap">
       <div class="foot">
@@ -799,8 +923,8 @@
         </a>
         <div class="socials">
           <!-- REDES: reemplazá el "#" por el link de cada red -->
-          <a href="https://www.instagram.com/nexa.ai.labs" id="link-instagram" aria-label="Instagram de Nexa AI Labs" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
-          <a href="#" id="link-facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/nexa.ai.labs" id="link-instagram" class="glass-btn" aria-label="Instagram de Nexa AI Labs" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" id="link-facebook" class="glass-btn" aria-label="Facebook" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg></a>
         </div>
       </div>
       <p class="copy">© <span id="year">2026</span> Nexa AI Labs. Todos los derechos reservados. · <a href="/privacidad">Política de privacidad</a> · <a href="/condiciones">Condiciones del servicio</a></p>
