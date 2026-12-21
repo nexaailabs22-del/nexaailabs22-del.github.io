@@ -349,15 +349,15 @@
       .demo-card .cuerpo{padding:22px}
     }
 
-    /* ---------- Evaluación gratis ---------- */
+    /* ---------- Evaluación ---------- */
     .eval{display:grid;gap:30px;padding:30px 22px;border-radius:var(--r-xl)}
     .eval > *{position:relative;z-index:2}
     @media(min-width:960px){.eval{grid-template-columns:1.05fr .95fr;gap:52px;padding:56px 52px;align-items:center}}
     .eval .lead{margin-bottom:0}
     .eval .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px}
-    .prueba{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;
+    .pago{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;
       color:#d9fbe6;background:rgba(37,211,102,.14);border:1px solid rgba(74,222,128,.4)}
-    .prueba svg{width:17px;height:17px;color:#4ade80}
+    .pago svg{width:17px;height:17px;color:#4ade80}
     .pasos-eval{list-style:none;display:grid;gap:12px}
     .pasos-eval li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;
       background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);
@@ -824,23 +824,23 @@
       </div>
     </section>
 
-    <!-- 7. Evaluación gratis (sin precios) -->
+    <!-- 7. Evaluación (sin precios) -->
     <section id="evaluacion">
       <div class="wrap">
         <div class="eval glass reveal">
           <div>
-            <span class="eyebrow">Evaluación gratis</span>
+            <span class="eyebrow">Evaluación</span>
             <h2>Primero conocemos tu negocio</h2>
             <p class="lead">No hay precios de lista. Primero evaluamos tu negocio y después te recomendamos el plan que corresponde a tu volumen de mensajes.</p>
             <div class="acciones">
-              <a class="btn btn-wa" data-wa="Hola, quiero una evaluación gratis para mi negocio" href="#"><svg><use href="#i-wa"/></svg> Pedí tu evaluación gratis</a>
-              <span class="prueba"><svg><use href="#i-check"/></svg> 15 días de prueba gratis</span>
+              <a class="btn btn-wa" data-wa="Hola, quiero una evaluación para mi negocio" href="#"><svg><use href="#i-wa"/></svg> Pedí tu evaluación</a>
+              <span class="pago"><svg><use href="#i-check"/></svg> 50% al inicio y 50% al entregarlo</span>
             </div>
           </div>
           <ol class="pasos-eval">
             <li><span class="n"><span>1</span></span><div><b>Evaluamos tu negocio</b><p>Vemos qué te consultan tus clientes y cuántos mensajes recibís.</p></div></li>
             <li><span class="n"><span>2</span></span><div><b>Te recomendamos un plan</b><p>El que corresponde a tu volumen de mensajes.</p></div></li>
-            <li><span class="n"><span>3</span></span><div><b>Lo probás 15 días gratis</b><p>Lo usás en tu negocio antes de decidir.</p></div></li>
+            <li><span class="n"><span>3</span></span><div><b>Armamos tu bot personalizado</b><p>Pagás el 50% al inicio y el 50% restante cuando te lo entregamos.</p></div></li>
           </ol>
         </div>
       </div>
@@ -884,11 +884,7 @@
           </details>
           <details class="glass reveal">
             <summary>¿Cuánto cuesta? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Depende de cada negocio. Primero hacemos una evaluación gratis y después te recomendamos el plan según tu volumen de mensajes. <a href="#evaluacion" style="text-decoration:underline;text-underline-offset:3px">Pedí tu evaluación gratis</a>.</p>
-          </details>
-          <details class="glass reveal">
-            <summary>¿Qué pasa cuando terminan los 15 días gratis? <span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p><mark class="completar">[COMPLETAR: qué pasa al terminar la prueba: si hay que confirmar para seguir, cómo se paga y si se puede dar de baja sin costo]</mark></p>
+            <p>Depende de cada negocio. Primero evaluamos tu negocio y después te recomendamos el plan según tu volumen de mensajes. Las demos son gratis; para empezar tu bot personalizado pagás el 50% al inicio y el 50% restante al entregarlo. <a href="#evaluacion" style="text-decoration:underline;text-underline-offset:3px">Pedí tu evaluación</a>.</p>
           </details>
         </div>
       </div>
